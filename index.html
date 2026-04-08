@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Việt Nam - Bản Hùng Ca Gấm Hoa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bright-gold: #f1c40f;
+            --patriot-red: #e74c3c;
+            --emerald: #2ecc71;
+            --glass-white: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ecf0f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+                              url('https://image.dienthoaivui.com.vn/x,webp,q90/https://dashboard.dienthoaivui.com.vn/uploads/dashboard/editor_upload/hinh-nen-la-co-viet-nam-17.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* --- HIỆU ỨNG HẠT --- */
+        .particles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .particle { position: absolute; animation: fall linear infinite; opacity: 0.5; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; display: flex; align-items: center; gap: 10px;}
+        .logo-flag { width: 30px; height: 20px; background: var(--patriot-red); position: relative; display: flex; justify-content: center; align-items: center; border-radius: 2px;}
+        .logo-flag::after { content: '★'; color: var(--bright-gold); font-size: 12px; }
+
+        nav { display: flex; gap: 30px; }
+        nav a {
+            text-decoration: none; color: #fff; font-size: 0.8rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 2px; transition: 0.3s;
+            position: relative; padding-bottom: 5px;
+        }
+        nav a:hover { color: var(--bright-gold); }
+        nav a::after { content: ''; position: absolute; width: 0; height: 2px; background: var(--bright-gold); bottom: 0; left: 0; transition: 0.3s; }
+        nav a:hover::after { width: 100%; }
+
+        /* --- HERO --- */
+        .hero { height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; }
+        .hero-sun { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(241, 196, 15, 0.2) 0%, transparent 70%); border-radius: 50%; z-index: -1; animation: pulse 4s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 0.8; } }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 7rem; color: #fff; background: linear-gradient(to bottom, #fff, var(--bright-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: -10px; letter-spacing: -2px; }
+        .hero p { letter-spacing: 15px; text-transform: uppercase; color: var(--bright-gold); font-weight: 300; font-size: 0.9rem; opacity: 0.8;}
+
+        /* --- CONTENT --- */
+        .content-container { max-width: 1200px; margin: 0 auto; padding: 0 20px 100px; }
+        .section-title { text-align: center; margin-bottom: 60px; position: relative; display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 80px;}
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: #fff; background: rgba(255,255,255,0.1); padding: 10px 40px; border-radius: 50px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
+        
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; margin-bottom: 80px; }
+
+        .fancy-card {
+            background: rgba(12, 16, 22, 0.8); border: 1px solid var(--glass-border); border-radius: 20px; 
+            overflow: hidden; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; backdrop-filter: blur(15px); display: flex; flex-direction: column;
+        }
+        .fancy-card:hover { transform: translateY(-10px); border-color: var(--bright-gold); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .card-image { width: 100%; height: 200px; position: relative; }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; }
+        .collage-icon { position: absolute; bottom: -25px; right: 25px; width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 3px solid #0c1016; display: flex; justify-content: center; align-items: center; overflow: hidden; z-index: 2; }
+        .collage-icon img { width: 70%; height: 70%; object-fit: contain; }
+
+        .card-content { padding: 40px 25px 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-tag { position: absolute; top: 15px; left: 25px; background: rgba(241, 196, 15, 0.2); color: var(--bright-gold); padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; text-transform: uppercase; font-weight: 700; }
+        .card-content h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 5px;}
+        .card-content h5 { color: var(--emerald); font-weight: 500; font-size: 0.8rem; margin-bottom: 15px; }
+        .card-info-list { list-style: none; font-size: 0.85rem; opacity: 0.8; border-top: 1px solid var(--glass-border); padding-top: 15px; flex-grow: 1;}
+        .card-info-list li { position: relative; padding-left: 20px; margin-bottom: 5px; }
+        .card-info-list li::before { content: '★'; position: absolute; left: 0; color: var(--bright-gold); }
+
+        .card-btn { margin-top: 25px; width: 100%; padding: 12px; background: transparent; border: 1px solid var(--glass-border); color: #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .fancy-card:hover .card-btn { background: var(--bright-gold); color: #000; border-color: var(--bright-gold); }
+
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(15px); padding: 20px; }
+        .modal-content { background: #111; border: 1px solid var(--bright-gold); max-width: 800px; width: 100%; max-height: 90vh; border-radius: 25px; overflow-y: auto; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 20px; font-size: 2.5rem; color: #fff; cursor: pointer; z-index: 10; }
+        .modal-body { padding: 40px; color: #fff; }
+        .modal-body img { width: 100%; height: 400px; object-fit: cover; border-radius: 15px; margin-bottom: 25px; }
+        .modal-body h2 { font-family: 'Playfair Display', serif; color: var(--bright-gold); margin-bottom: 5px; }
+        .modal-body p { line-height: 1.8; opacity: 0.9; text-align: justify; margin-bottom: 20px; }
+
+        footer { text-align: center; padding: 50px; background: rgba(0,0,0,0.8); border-top: 1px solid var(--glass-border); }
+    </style>
+</head>
+<body>
+
+    <div class="particles-container" id="particles"></div>
+
+    <header>
+        <div class="logo"><div class="logo-flag"></div> HÀNH TRÌNH VIỆT</div>
+        <nav>
+            <a href="#diadiem">Địa Điểm</a>
+            <a href="#vanhoa">Văn Hóa</a>
+            <a href="#amthuc">Ẩm Thực</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-sun"></div>
+        <p>Khám Phá Vẻ Đẹp Tiềm Ẩn</p>
+        <h1>VIỆT NAM</h1>
+        <p>Bản Hùng Ca Gấm Hoa</p>
+    </section>
+
+    <main class="content-container">
+        <div class="section-title" id="diadiem"><h2>Miền Đất Hứa</h2></div>
+        <div class="category-grid" id="grid-destinations"></div>
+
+        <div class="section-title" id="vanhoa"><h2>Dấu Ấn Văn Hóa</h2></div>
+        <div class="category-grid" id="grid-culture"></div>
+
+        <div class="section-title" id="amthuc"><h2>Mỹ Vị Tuyệt Hảo</h2></div>
+        <div class="category-grid" id="grid-food"></div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">×</span>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-size: 2rem; margin-bottom: 10px;">🇻🇳</div>
+        <p style="font-weight: 300; opacity: 0.7; font-size: 0.8rem; letter-spacing: 2px;">© 2026 VIETNAM HERITAGE TOURISM</p>
+    </footer>
+
+    <script>
+        // 1. Hiệu ứng hạt
+        const container = document.getElementById('particles');
+        const items = ['★', '🍂', '🍃'];
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerHTML = items[Math.floor(Math.random() * items.length)];
+            p.style.color = i % 2 === 0 ? '#f1c40f' : '#4b633a';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+
+        // 2. Dữ liệu
+        const data = {
+            destinations: [
+                {
+                    n: "VỊNH HẠ LONG", t: "Kỳ quan thiên nhiên thế giới", 
+               img:"https://cdn.24h.com.vn/upload/1-2022/images/2022-03-21//1647864653-1647841271-nd2--8--width1079height1335.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/9017/9017195.png",
+                    tag: "UNESCO",
+                    info: ["Hơn 1,600 hòn đảo đá vôi.", "Trải nghiệm chèo kayak.", "Hệ sinh thái biển đa dạng."],
+                    desc: "Vịnh Hạ Long, nằm tại tỉnh Quảng Ninh, là di sản thiên nhiên thế giới nổi tiếng với cảnh quan kỳ vĩ gồm hàng nghìn đảo đá vôi và hang động độc đáo trên mặt biển xanh ngọc. Được UNESCO công nhận và là một trong 7 kỳ quan thiên nhiên mới của thế giới, đây là điểm đến không thể bỏ qua tại Việt Nam, đặc biệt từ tháng 3 đến tháng 8"
+                },
+                {
+                    n: "CỐ ĐÔ HUẾ", t: "Vẻ đẹp vàng son một thuở", 
+                    img: "https://booking.muongthanh.com/images/news/2025/04/original/quan-the-di-tich-tai-co-do-hue_1744869931.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/9623/9623788.png",
+                    tag: "Lịch sử",
+                    info: ["Kinh thành triều Nguyễn.", "Ca Trù trên sông Hương.", "Ẩm thực Cung đình."],
+                    desc: "Cố đô Huế là trung tâm văn hóa, lịch sử quan trọng tại Việt Nam, nổi tiếng với Quần thể di tích Cố đô Huế được UNESCO công nhận. Nơi đây bao gồm Hoàng thành và các lăng tẩm triều Nguyễn. Hiện tại, khu vực Hoàng thành đang trong quá trình tu sửa khẩn cấp các đoạn tường bị sập"
+                },
+                {
+                    n: "SAPA", t: "Thành phố trong sương", 
+                    img: "https://sakos.vn/wp-content/uploads/2022/12/4-6.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/9623/9623788.png",
+                    tag: "Văn hoá",
+                    info: ["Đỉnh Fansipan hùng vĩ.", "Thung lũng Mường Hoa.", "Bản sắc dân tộc độc đáo."],
+                    desc: "Sapa (Sa Pa) là một thị trấn du lịch nổi tiếng thuộc tỉnh Lào Cai, vùng núi Tây Bắc Việt Nam, nổi bật với khí hậu mát mẻ quanh năm, phong cảnh núi non hùng vĩ, ruộng bậc thang và văn hóa các dân tộc thiểu số đặc sắc. Nằm ở độ cao khoảng 1.500m - 1.600m, nơi đây thu hút du khách bởi đỉnh Fansipan - nóc nhà Đông Dương và các địa danh như bản Cát Cát, thung lũng Mường Hoa. "
+                },
+                {
+                    n: "PHỐ CỔ HỘI AN", t: "Di sản kiến trúc ấn tượng", 
+                    img: "https://quangbinhtravel.vn/wp-content/uploads/2024/09/pho-co-hoi-an-ve-dem.gif",
+                    icon: "https://cdn-icons-png.flaticon.com/128/9623/9623788.png",
+                    tag: "Kiến trúc",
+                    info: ["Nhà gỗ cổ mái ngói rêu phong.", "Đèn lồng rực rỡ về đêm.", "Giao thoa văn hóa Việt-Trung-Nhật."],
+                    desc: "Phố cổ Hội An (Quảng Nam), di sản văn hóa thế giới UNESCO từ năm 1999, là đô thị cổ tuyệt đẹp nằm bên dòng sông Thu Bồn, cách Đà Nẵng khoảng 30km. Nơi đây nổi tiếng với những dãy nhà vàng nghệ cổ kính, đèn lồng lung linh, và ẩm thực độc đáo (cao lầu, bánh mì), tạo nên di sản sống hàng đầu thế giới."
+                },
+                {
+                    n: "PHONG NHA - KẺ BÀNG", t: "Vương quốc hang động", 
+                    img: "https://images.baodantoc.vn/uploads/2024/Thang-8/Ngay-30/Anh/hangkieu.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/2942/2942220.png",
+                    tag: "Kỳ vĩ",
+                    info: ["Hang Sơn Đoòng lớn nhất thế giới.", "Thạch nhũ triệu năm.", "Hệ thống sông ngầm dài nhất."],
+                    desc: "Phong Nha - Kẻ Bàng sở hữu những khối thạch nhũ tuyệt mỹ và hệ sinh thái hang động độc nhất vô nhị..."
+                }
+            ],
+            culture: [
+                {
+                    n: "Áo Dài", t: "Quốc phục tâm hồn Việt",
+                    img: "https://lavenderstudio.vn/wp-content/uploads/concept-chup-anh-ao-dai-nghe-thuat-trong-studio.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/9162/9162985.png",
+                    tag: "Di sản",
+                    info: ["Tôn vinh vẻ đẹp kín đáo.", "Biểu tượng phụ nữ Việt.", "Nghệ thuật may mặc truyền thống."],
+                    desc: "Áo dài là quốc phục và là biểu tượng văn hóa đặc sắc của Việt Nam, tôn vinh nét đẹp kín đáo, thướt tha của người phụ nữ. Với lịch sử lâu đời phát triển từ áo ngũ thân, áo dài hiện đại (cách tân từ những năm 1930) có đặc điểm ôm sát cơ thể, xẻ tà hai bên, cổ cao và mặc cùng quần dài, mang lại vẻ kiêu sa và văn hóa truyền thống."
+                },
+                {
+                    n: "Nhã nhạc cung đình Huế", t: "Kiệt tác âm nhạc bác học",
+                    img: "https://lh3.googleusercontent.com/proxy/XBwEUUo5sNVR-o6od_w_umpUjdMUx3VNXWMdZn3mfcGno7X-r-LZ75D5ZhPV7PiugTYhp2dWX2QQJv4ihNsWedR4DuZPqjm_16OZbhZH_QD6oyRTlMQU1cObeIg4gNexoWIwsOy5Ymcl4pRrA-mElmpalmxxBbT7QiW7eG_fFaUbnB8LV4fgIUvNZJ9rlw",
+                    icon: "https://cdn-icons-png.flaticon.com/128/9162/9162985.png",
+                    tag: "Di sản",
+                    info: ["Âm nhạc triều đình phong kiến.", "UNESCO công nhận 2003.", "Biểu tượng của thái bình thịnh trị."],
+                    desc: "Nhã nhạc cung đình Huế là thể loại âm nhạc chính thống, tao nhã, phát triển rực rỡ dưới triều Nguyễn (1802-1945), thường được trình diễn trong các nghi lễ trang trọng, tế lễ và sự kiện đặc biệt. Đây là di sản văn hóa phi vật thể đầu tiên của Việt Nam được UNESCO vinh danh năm 2003, bao gồm Đại nhạc, Tiểu nhạc và Múa cung đình"
+                },
+                {
+                    n: "Tết Nguyên Đán", t: "Thời khắc đoàn viên",
+                    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2024/11/26/tet-vietnam-1-1-17326270511492145646111.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/10699/10699387.png",
+                    tag: "Lễ hội",
+                    info: ["Sum vầy gia đình.", "Bánh chưng, lì xì.", "Phong tục thờ cúng tổ tiên."],
+                    desc: "Tết Nguyên Đán (Tết Ta, Tết Cổ truyền) là lễ hội lớn nhất, quan trọng nhất của Việt Nam, diễn ra vào đầu năm Âm lịch (thường từ cuối tháng 1 đến giữa tháng 2 Dương lịch). Đây là dịp đoàn viên, gắn kết cộng đồng và hướng về cội nguồn, kéo dài từ những ngày cuối năm cũ đến đầu năm mới. Tết Bính Ngọ 2026 sẽ diễn ra vào ngày 17/02/2026"
+                }
+            ],
+            food: [
+                {
+                    n: "Phở", t: "Hương vị quốc túy",
+                    img: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800",
+                    icon: "https://cdn-icons-png.flaticon.com/128/3448/3448135.png",
+                    tag: "Mỹ vị",
+                    info: ["Nước dùng ninh từ xương bò.", "Thảo mộc quế hồi gừng.", "Món ngon nổi tiếng toàn cầu."],
+                    desc: "Phở là món ăn truyền thống, biểu tượng ẩm thực Việt Nam, xuất hiện từ đầu thế kỷ 20 tại miền Bắc. Đặc trưng bởi nước dùng ninh từ xương bò/gà trong, ngọt thanh kết hợp bánh phở mềm dai, thịt bò hoặc gà, cùng rau thơm, hành lá, tiêu. Phở được xem là quốc hồn quốc túy, phổ biến cả nước và nổi tiếng thế giới"
+                },
+                {
+                    n: "Gỏi cuốn", t: "Tinh hoa thanh khiết",
+                    img: "https://cdn.hstatic.net/files/200000700229/file/tong-hop-cach-lam-goi-cuon-04.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/3448/3448135.png",
+                    tag: "Mỹ vị",
+                    info: ["Vị ngọt tự nhiên của tôm thịt.", "Rau sống tươi mát.", "Món ăn tốt cho sức khỏe."],
+                    desc: "Gỏi cuốn là món ăn đặc trưng của ẩm thực Việt Nam, nổi tiếng với sự tươi ngon, thanh mát và cách chế biến đơn giản không dùng dầu mỡ. Với nguyên liệu chính là tôm luộc, thịt heo, bún, rau thơm cuốn trong bánh tráng, món ăn này từng được CNN bình chọn là một trong 50 món ăn ngon nhất thế giới. "
+                },
+                {
+                    n: "Cơm tấm", t: "Đặc sản Sài thành",
+                    img: "https://file.hstatic.net/1000394081/article/com-tam_e03b4325c9914def9d66619930a73432.jpg",
+                    icon: "https://cdn-icons-png.flaticon.com/128/3448/3448135.png",
+                    tag: "Mỹ vị",
+                    info: ["Gạo tấm tơi xốp.", "Sườn nướng mỡ hành.", "Nước mắm chua ngọt đậm đà."],
+                    desc: "Cơm tấm là đặc sản nổi tiếng của Sài Gòn và miền Nam Việt Nam, có nguồn gốc từ món ăn bình dân của người lao động xưa. Đặc trưng là gạo tấm (hạt gạo vỡ), ăn kèm sườn nướng, bì, chả trứng, mỡ hành và nước mắm chua ngọt. Cơm tấm được ăn vào mọi thời điểm, từ sáng đến khuya"
+                },
+                {
+                    n: "Bánh Mì", t: "Vua ẩm thực đường phố",
+                    img: "https://cdn-i2.congthuong.vn/stores/news_dataimages/2024/032024/16/09/top-1-mon-sandwich-ngon-nhat-the-gioi-goi-ten-banh-my-viet-nam1710498007-182420240316092132.jpg?rt=20240316092204",
+                    icon: "https://cdn-icons-png.flaticon.com/128/10419/10419097.png",
+                    tag: "Đường phố",
+                    info: ["Vỏ giòn ruột mềm.", "Nhân pate, thịt, chả đa dạng.", "Giao thoa ẩm thực Á - Âu."],
+                    desc: "Bánh mì Việt Nam là món ăn đường phố nổi tiếng thế giới, cải biên từ baguette Pháp, đặc trưng với vỏ giòn, ruột xốp, nhân đa dạng (pate, chả, thịt nướng, đồ chua). Được vinh danh là một trong những sandwich ngon nhất thế giới bởi CNN và TasteAtlas, đây là biểu tượng ẩm thực bình dân, sáng tạo và là nét văn hóa đặc sắc của người Việt"
+                }
+            ]
+        };
+
+        // 3. Render Card
+        function renderCards(gridId, cardData) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = cardData.map((item, index) => `
+                <div class="fancy-card">
+                    <div class="card-image">
+                        <img src="${item.img}" alt="${item.n}">
+                        <div class="collage-icon"><img src="${item.icon}"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">${item.tag}</span>
+                        <h3>${item.n}</h3>
+                        <h5>${item.t}</h5>
+                        <ul class="card-info-list">
+                            ${item.info.map(i => `<li>${i}</li>`).join('')}
+                        </ul>
+                        <button class="card-btn" onclick="openDetails('${gridId}', ${index})">Khám phá ngay</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 4. Logic Modal
+        const modal = document.getElementById('modalOverlay');
+        const modalBody = document.getElementById('modalBody');
+
+        window.openDetails = function(category, index) {
+            let item;
+            if(category === 'grid-destinations') item = data.destinations[index];
+            else if(category === 'grid-culture') item = data.culture[index];
+            else item = data.food[index];
+
+            modalBody.innerHTML = `
+                <img src="${item.img}" alt="${item.n}">
+                <h2>${item.n}</h2>
+                <span class="sub-t">${item.t}</span>
+                <p>${item.desc}</p>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(241, 196, 15, 0.3)">
+                    <h4 style="color: var(--bright-gold); margin-bottom: 10px;">Điểm đặc sắc:</h4>
+                    <ul style="margin-left: 20px; opacity: 0.8">
+                        ${item.info.map(i => `<li style="margin-bottom: 8px;">${i}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('closeModal').onclick = () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+
+        window.onclick = (e) => {
+            if (e.target == modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        renderCards('grid-destinations', data.destinations);
+        renderCards('grid-culture', data.culture);
+        renderCards('grid-food', data.food);
+    </script>
+</body>
+</html>
